@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Calming Chatbot</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>AI Support Chat (Demo)</h2>
+    <div id="chatlog" class="chatlog">
+      <p><strong>SHE Bot:</strong> Hi — you're not alone. Take 3 deep breaths. Help is on the way.</p>
+    </div>
+
+    <input id="userInput" type="text" placeholder="Type a message..." />
+    <button onclick="reply()" class="btn">Send</button>
+    <a href="/" class="btn">Back Home</a>
+  </div>
+
+  <script>
+    function reply() {
+      var txt = document.getElementById('userInput').value;
+      if (!txt) return;
+      var log = document.getElementById('chatlog');
+      log.innerHTML += '<p><strong>You:</strong> ' + txt + '</p>';
+      log.innerHTML += '<p><strong>SHE Bot:</strong> I understand. Stay calm — help is being notified.</p>';
+      document.getElementById('userInput').value = '';
+      window.scrollTo(0, document.body.scrollHeight);
+    }
+  </script>
+</body>
+</html>

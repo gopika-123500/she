@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Admin Panel - SHE</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h2>📍 SOS Alerts</h2>
+  <table border="1" cellspacing="0" cellpadding="10" align="center">
+    <tr><th>User</th><th>Code</th><th>Status</th><th>Time</th><th>Location</th></tr>
+    {% for a in alerts %}
+    <tr>
+      <td>{{ a.user_name }}</td>
+      <td>{{ a.code_entered }}</td>
+      <td>{{ a.status }}</td>
+      <td>{{ a.timestamp }}</td>
+      <td>{% if a.latitude and a.longitude %}
+          <a href="https://maps.google.com/?q={{ a.latitude }},{{ a.longitude }}" target="_blank">View</a>
+          {% else %}N/A{% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <h2>📞 Emergency Contacts</h2>
+  <table border="1" cellspacing="0" cellpadding="10" align="center">
+    <tr><th>Name</th><th>Number</th></tr>
+    {% for c in contacts %}
+    <tr><td>{{ c.name }}</td><td>{{ c.number }}</td></tr>
+    {% endfor %}
+  </table>
+
+  <h2>👤 Registered Users</h2>
+  <table border="1" cellspacing="0" cellpadding="10" align="center">
+    <tr><th>Username</th></tr>
+    {% for u in users %}
+    <tr><td>{{ u.username }}</td></tr>
+    {% endfor %}
+  </table>
+
+  <a href="/" class="btn add-btn">Back</a>
+</body>
+</html>

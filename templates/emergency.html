@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Emergency Contacts</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h2>Emergency Contacts</h2>
+  <table border="1" cellspacing="0" cellpadding="10" align="center">
+    <tr><th>Name</th><th>Contact</th></tr>
+    {% for c in contacts %}
+      <tr><td>{{ c.name }}</td><td>{{ c.number }}</td></tr>
+    {% endfor %}
+  </table>
+  <a href="/" class="btn">Back</a>
+</body>
+</html>

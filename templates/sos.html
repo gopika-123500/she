@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>SOS Alert - SHE</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="glass register-card">
+    <h2>SOS Status</h2>
+    <p>User: <strong>{{ name }}</strong></p>
+    <p>Status: <strong>{{ status }}</strong></p>
+    <p>Time: {{ time }}</p>
+    <p>Location: {{ lat }}, {{ lon }}</p>
+    <a href="/" class="btn add-btn">Back</a>
+  </div>
+</body>
+</html>

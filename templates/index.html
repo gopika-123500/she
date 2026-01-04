@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SHE - Women Safety</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="topbar">
+    {% if user %}
+      <span class="welcome">Welcome, {{ user }}</span>
+      <a href="/logout" class="nav-btn">Logout</a>
+    {% else %}
+      <form action="/login" method="post" class="login-form">
+        <input name="username" placeholder="Username" required>
+        <input name="password" type="password" placeholder="Password" required>
+        <button type="submit" class="nav-btn">Login</button>
+        <a href="/register" class="nav-btn">Register</a>
+      </form>
+    {% endif %}
+    <button class="nav-btn" onclick="window.location.href='/alerts'">Admin Panel</button>
+  </header>
+
+  <!-- BODY -->
+  <main class="main-layout">
+    <div class="left-section">
+      <img src="{{ url_for('static', filename='images/she_logo.png') }}" alt="SHE Logo" class="big-logo">
+    </div>
+
+    <div class="right-section">
+      <h1 class="brand">SHE</h1>
+      <h3 class="dynamic-text">SAFETY • HELP • EMPOWER</h3>
+
+      {% if user %}
+      <form action="/activate_sos" method="post" class="sos-form glass">
+        <input class="input" name="code" type="password" maxlength="3" placeholder="Enter 3-digit Code" required>
+        <input type="hidden" name="lat" id="lat">
+        <input type="hidden" name="lon" id="lon">
+        <button type="submit" class="btn sos-btn">ACTIVATE SOS</button>
+      </form>
+      {% else %}
+      <p class="login-note">Please login or register to activate SOS.</p>
+      {% endif %}
+
+      <!-- EMERGENCY CONTACTS -->
+      <section class="emergency-section glass">
+        <div class="hands-bg">
+          <h2>Emergency Contacts</h2>
+          <table class="contact-table">
+            <tr><th>Name</th><th>Number</th></tr>
+            {% for c in contacts %}
+            <tr><td>{{ c.name }}</td><td>{{ c.number }}</td></tr>
+            {% endfor %}
+          </table>
+
+          <form action="/add_contact" method="post" class="add-contact-form">
+            <input type="text" class="input" name="contact_name" placeholder="Contact Name" required>
+            <input type="text" class="input" name="contact_number" placeholder="Contact Number" required>
+            <button type="submit" class="btn add-btn">Add Contact</button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- CHATBOT & INFO -->
+  <div class="scroll-section">
+    <button id="chatOpen" class="btn chat-btn">Your Peaceful Pal</button>
+
+    <section class="importance">
+        <p><strong>WHY SHE?</strong></p>
+      <p><strong>SHE</strong> is not just an app — it’s a lifeline that protects and empowers women in times of need.</p>
+      <p>With a single SOS tap, location sharing, and emotional assistance, SHE ensures safety and calmness in emergencies.</p>
+      <p>Its design symbolizes strength, care, and confidence — guiding every woman towards a safer tomorrow.</p>
+    </section>
+  </div>
+
+  <!-- CHAT MODAL -->
+  <div id="chatModal" class="modal">
+    <div class="modal-content glass">
+      <span id="chatClose" class="close">&times;</span>
+      <h3>Your Peaceful Pal</h3>
+      <div id="chatlog" class="chatlog">
+        <p><strong>SHE Bot:</strong> You’re safe now 💖 Take a deep breath — tell me how you feel.</p>
+      </div>
+      <div class="chat-input">
+        <input id="userInput" type="text" placeholder="Type your message...">
+        <button id="sendBtn" class="btn">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(pos => {
+        document.getElementById('lat').value = pos.coords.latitude;
+        document.getElementById('lon').value = pos.coords.longitude;
+      });
+    }
+    const modal=document.getElementById('chatModal'),
+          chatOpen=document.getElementById('chatOpen'),
+          chatClose=document.getElementById('chatClose'),
+          chatlog=document.getElementById('chatlog'),
+          sendBtn=document.getElementById('sendBtn');
+    chatOpen.onclick=()=>modal.style.display='flex';
+    chatClose.onclick=()=>modal.style.display='none';
+    window.onclick=e=>{if(e.target===modal)modal.style.display='none';};
+    sendBtn.onclick=()=>{
+      const inp=document.getElementById('userInput');
+      const text=inp.value.trim();
+      if(!text)return;
+      chatlog.innerHTML+=`<p><strong>You:</strong> ${text}</p>`;
+      chatlog.innerHTML+=`<p><strong>SHE Bot:</strong> I understand — stay calm, help is on the way 💕</p>`;
+      inp.value=''; chatlog.scrollTop=chatlog.scrollHeight;
+    };
+  </script>
+
+</body>
+</html>
